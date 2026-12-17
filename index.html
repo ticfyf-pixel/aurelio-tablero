@@ -17,7 +17,7 @@
 <div id="box"><p>📊 Abriendo tu tablero…</p></div>
 <script>
 // Puente con direccion fija para la Mini App principal de Telegram.
-// El tablero vive en el PC de Aurelio detras de un tunel cuya direccion cambia; el bot la anota en un gist.
+// El tablero vive en el servidor de Aurelio (direccion fija) o detras de un tunel; el bot la anota en un gist.
 // Esta pagina la lee y te lleva alla conservando la firma de Telegram (va en el #hash). Aqui no hay datos.
 const GIST = "bfa175a085246a4f07b9f0a5282a8e7d";
 const box = document.getElementById("box");
@@ -31,7 +31,7 @@ function fail(text) {
     const res = await fetch(`https://api.github.com/gists/${GIST}?t=${Date.now()}`, { cache: "no-store" });
     if (!res.ok) throw new Error("gist " + res.status);
     const url = ((await res.json()).files["tunel.txt"] || {}).content || "";
-    if (!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(url.trim())) throw new Error("direccion");
+    if (!/^https:\/\/([a-z0-9-]+\.trycloudflare\.com|[0-9]+-[0-9]+-[0-9]+-[0-9]+\.sslip\.io)$/.test(url.trim())) throw new Error("direccion");
     location.replace(url.trim() + "/" + location.search + location.hash);
   } catch (e) {
     fail("⚠️ No encontré el PC de Aurelio. ¿Está prendido? Intenta en un minuto.");
